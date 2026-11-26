@@ -82,3 +82,47 @@ Vector operator*(float k, Vector& v) {
     return v * k;
 }
 
+// Funciones auxiliares
+
+int leerOpcion() {
+    int n;
+    while (!(cin >> n)) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Entrada no valida. Intente de nuevo: ";
+    }
+    return n;
+}
+
+float leerEscalar() {
+    float k;
+    while (!(cin >> k)) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Entrada no valida. Intente de nuevo: ";
+    }
+    return k;
+}
+
+void leerVector(Vector& v, const char* nombre) {
+    cout << "Ingrese los componentes de " << nombre << " (x y): ";
+    while (!(cin >> v)) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Entrada no valida. Ingrese dos numeros (x y): ";
+    }
+}
+
+void mostrarMenu() {
+    cout << "\n===== OPERACIONES CON VECTORES =====" << endl;
+    cout << "1. Ingresar vectores (v1 y v2)" << endl;
+    cout << "2. Multiplicar por un escalar: v1 * k" << endl;
+    cout << "3. Multiplicar por un escalar: k * v1" << endl;
+    cout << "4. Producto escalar: v1 * v2" << endl;
+    cout << "5. Suma con asignacion: v1 += v2" << endl;
+    cout << "6. Resta con asignacion: v1 -= v2" << endl;
+    cout << "7. Mostrar vectores" << endl;
+    cout << "8. Salir" << endl;
+    cout << "Seleccione una opcion: ";
+}
+
