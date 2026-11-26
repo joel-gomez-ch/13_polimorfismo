@@ -129,4 +129,79 @@ void mostrarMenu() {
     cout << "7. Salir" << endl;
     cout << "Seleccione una opcion: ";
 }
+ 
+// Programa principal
 
+int main() {
+    Cadena c1, c2;
+    int opcion;
+ 
+    do {
+        mostrarMenu();
+        opcion = leerEntero();
+ 
+        switch (opcion) {
+            case 1:
+                cout << "Ingrese la cadena 1: ";
+                cin >> c1;
+                cout << "Ingrese la cadena 2: ";
+                cin >> c2;
+                break;
+ 
+            case 2: {
+                Cadena resultado = c1 + c2;
+                cout << "Cadena 1  : \"" << c1 << "\"" << endl;
+                cout << "Cadena 2  : \"" << c2 << "\"" << endl;
+                cout << "Resultado : \"" << resultado << "\"" << endl;
+                break;
+            }
+ 
+            case 3:
+                cout << "\"" << c1 << "\" == \"" << c2 << "\" : " << aTexto(c1 == c2) << endl;
+                cout << "\"" << c1 << "\" != \"" << c2 << "\" : " << aTexto(c1 != c2) << endl;
+                cout << "\"" << c1 << "\" <  \"" << c2 << "\" : " << aTexto(c1 < c2) << endl;
+                cout << "\"" << c1 << "\" >  \"" << c2 << "\" : " << aTexto(c1 > c2) << endl;
+                cout << "\"" << c1 << "\" <= \"" << c2 << "\" : " << aTexto(c1 <= c2) << endl;
+                cout << "\"" << c1 << "\" >= \"" << c2 << "\" : " << aTexto(c1 >= c2) << endl;
+                break;
+ 
+            case 4:
+                cout << "Cadena 1 (\"" << c1 << "\") esta vacia: " << aTexto(!c1) << endl;
+                cout << "Cadena 2 (\"" << c2 << "\") esta vacia: " << aTexto(!c2) << endl;
+                break;
+ 
+            case 5: {
+                cout << "Que cadena desea usar (1 o 2): ";
+                int cual = leerEntero();
+                if (cual != 1 && cual != 2) {
+                    cout << "Cadena no valida" << endl;
+                    break;
+                }
+                Cadena& elegida = (cual == 1) ? c1 : c2;
+ 
+                cout << "Ingrese el indice (desde 0): ";
+                int indice = leerEntero();
+ 
+                char letra = elegida[indice];
+                if (letra != '\0') {
+                    cout << "Caracter en la posicion " << indice << ": '" << letra << "'" << endl;
+                }
+                break;
+            }
+ 
+            case 6:
+                cout << "Longitud de \"" << c1 << "\": " << c1.longitud() << endl;
+                cout << "Longitud de \"" << c2 << "\": " << c2.longitud() << endl;
+                break;
+ 
+            case 7:
+                cout << "Saliendo del programa..." << endl;
+                break;
+ 
+            default:
+                cout << "Opcion no valida" << endl;
+        }
+    } while (opcion != 7);
+ 
+    return 0;
+}
