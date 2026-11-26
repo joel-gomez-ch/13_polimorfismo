@@ -1,0 +1,35 @@
+cat > .gitignore << 'EOF'
+# Archivos objeto y compilados
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.dll
+*.lib
+
+# Archivos propios de Dev-C++
+*.layout
+*.Makefile
+*.win
+Makefile.win
+*.depend
+*.dev.bak
+
+# Carpetas de compilación
+Debug/
+Release/
+build/
+bin/
+obj/
+
+# Respaldo y temporales
+*.bak
+*.tmp
+*~
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+EOF
