@@ -100,4 +100,33 @@ istream& operator>>(istream& is, Cadena& c) {
     getline(is, c.texto);
     return is;
 }
+ 
+// Funciones auxiliares del programa principal
+
+string aTexto(bool valor) {
+    return valor ? "true" : "false";
+}
+ 
+int leerEntero() {
+    int n;
+    while (!(cin >> n)) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Entrada no valida. Intente de nuevo: ";
+    }
+    cin.ignore(1000, '\n'); // limpia el salto de linea para el siguiente getline
+    return n;
+}
+ 
+void mostrarMenu() {
+    cout << "\n===== MANIPULACION DE CADENAS =====" << endl;
+    cout << "1. Ingresar cadenas" << endl;
+    cout << "2. Concatenar cadenas" << endl;
+    cout << "3. Comparar cadenas" << endl;
+    cout << "4. Determinar si una cadena esta vacia" << endl;
+    cout << "5. Acceder a un caracter individual" << endl;
+    cout << "6. Determinar la longitud" << endl;
+    cout << "7. Salir" << endl;
+    cout << "Seleccione una opcion: ";
+}
 
