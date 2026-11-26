@@ -126,3 +126,65 @@ void mostrarMenu() {
     cout << "Seleccione una opcion: ";
 }
 
+// Programa principal
+
+int main() {
+    Vector v1, v2, resultado;
+    int opcion;
+
+    do {
+        mostrarMenu();
+        opcion = leerOpcion();
+
+        switch (opcion) {
+            case 1:
+                leerVector(v1, "v1");
+                leerVector(v2, "v2");
+                break;
+
+            case 2: {
+                cout << "Ingrese el escalar k: ";
+                float k = leerEscalar();
+                resultado = v1 * k;
+                cout << "v1 * " << k << " = " << resultado << endl;
+                break;
+            }
+
+            case 3: {
+                cout << "Ingrese el escalar k: ";
+                float k = leerEscalar();
+                resultado = k * v1;
+                cout << k << " * v1 = " << resultado << endl;
+                break;
+            }
+
+            case 4:
+                cout << "v1 * v2 = " << v1 << " . " << v2 << " = " << (v1 * v2) << endl;
+                break;
+
+            case 5:
+                v1 += v2;
+                cout << "v1 += v2  ->  v1 = " << v1 << endl;
+                break;
+
+            case 6:
+                v1 -= v2;
+                cout << "v1 -= v2  ->  v1 = " << v1 << endl;
+                break;
+
+            case 7:
+                cout << "v1 = " << v1 << endl;
+                cout << "v2 = " << v2 << endl;
+                break;
+
+            case 8:
+                cout << "Saliendo del programa..." << endl;
+                break;
+
+            default:
+                cout << "Opcion no valida" << endl;
+        }
+    } while (opcion != 8);
+
+    return 0;
+}
